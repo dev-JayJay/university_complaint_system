@@ -1,0 +1,15 @@
+<!-- write db connection script here -->
+
+<?php
+$host = "localhost";
+$dbname = "university_complaints";
+$username = "root";
+$password = "";
+
+try {
+    $conn = new PDO("mysql:host=$host;dbname=$dbname", $username, $password);
+    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+} catch(PDOException $e) {
+    die("DB Connection Failed: " . $e->getMessage());
+}
+?>

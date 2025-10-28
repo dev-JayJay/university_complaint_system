@@ -1,0 +1,152 @@
+body {
+  background-color: #f8f9fa;
+}
+
+.card {
+  border-radius: 10px;
+}
+
+.card-body {
+  padding: 2rem;
+}
+
+.btn-primary {
+  background-color: #004aad;
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: #003580;
+}
+
+/* Sidebar Layout */
+.wrapper {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#sidebar {
+  width: 250px;
+  background: #004aad;
+  color: #fff;
+  transition: all 0.3s;
+  flex-shrink: 0;
+}
+
+#sidebar .sidebar-header {
+  padding: 20px;
+  background: #003580;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+#sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#sidebar ul li a {
+  display: block;
+  padding: 12px 20px;
+  color: #fff;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+
+#sidebar ul li a:hover,
+#sidebar ul li.active a {
+  background: #003580;
+}
+
+#content {
+  flex-grow: 1;
+  background: #f8f9fa;
+  overflow-y: auto;
+}
+
+#content .content-header {
+  padding: 20px;
+  background: #fff;
+  border-bottom: 1px solid #dee2e6;
+}
+
+#content .content-body {
+  padding: 25px;
+}
+
+.chat-box {
+  background-color: #f1f2f6;
+}
+
+.chat-box .bg-primary {
+  background-color: #004aad !important;
+}
+
+
+
+/* Chat Layout */
+.chat-history-list {
+  max-height: 450px;
+  overflow-y: auto;
+  border-radius: 6px;
+}
+
+.chat-history-list .list-group-item {
+  border: none;
+  border-bottom: 1px solid #f0f0f0;
+  transition: all 0.2s;
+}
+
+.chat-history-list .list-group-item:hover {
+  background-color: #f8f9fa;
+}
+
+.chat-history-list .list-group-item.active {
+  background-color: #004aad;
+  color: #fff;
+}
+
+.chat-history-list .list-group-item.active h6,
+.chat-history-list .list-group-item.active p,
+.chat-history-list .list-group-item.active small {
+  color: #fff !important;
+}
+
+/* Profile Page */
+#content .profile-card {
+  border-radius: 12px;
+}
+
+#content .profile-card img {
+  border: 3px solid #004aad;
+}
+
+.list-group-item-action:hover {
+  background-color: #f8f9fa;
+}
+
+/* Notification page styling */
+.list-group-item .fw-bold {
+  color: #004aad;
+}
+
+.list-group-item small {
+  font-size: 0.85rem;
+}
+
+/* Make all badges consistent height => also do the rechecking */
+.badge {
+  font-size: 0.75rem;
+  padding: 0.45em 0.6em;
+}
+
+
+@media (max-width: 768px) {
+  .chat-history-list {
+    max-height: 200px;
+    margin-bottom: 15px;
+  }
+}
