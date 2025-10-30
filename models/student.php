@@ -1,10 +1,19 @@
 <?php 
+
 class Student {
     private $conn;
     private $table_name = 'students';
 
     public function  __construct($db) {
         $this->conn = $db;
+    }
+
+    public function findByEmail($email) {
+        $stmt = $this->conn->prepare("SELECT * FROM {$this->table_name} WHERE email = ?");
+        $stmt->execute([$email]);
+        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+
+       return $result ? true : false;
     }
 
     public function login($email, $password) {
@@ -23,4 +32,5 @@ class Student {
         $stmt = $this->conn->prepare("INSERT into {$this->table_name} (first_name, last_name, email, password) VALUES ( ?, ?, ?, ? )" );
         return $stmt->execute([$first_name, $last_name, $email, $hashed_password]);
     }
+    
 }

@@ -1,5 +1,15 @@
-<?php include_once('../../includes/header.php'); ?>
+<?php
+session_start();
+include_once('../../includes/header.php');
+include_once(__DIR__ . '/../../config/db.php');
+include_once('../../controllers/complaintController.php'); 
 
+$controller = new ComplaintController($conn);
+$student_id = $_SESSION['student_id'];
+$complaints = $controller->getAllComplaintsByStudent($student_id);
+
+
+?>
 <div class="wrapper">
   <?php include_once('../../includes/sidebar_student.php'); ?>
 
@@ -27,7 +37,44 @@
                 </tr>
               </thead>
               <tbody>
-                <!-- Example Rows -->
+                <?php if (!empty($complaints)) : ?>
+                    <?php foreach ($complaints as $index => $complaint) : ?>
+                        <tr>
+                            <td><?= (int)$index + 1 ?></td>
+                            <td><?= htmlspecialchars($complaint['subject']) ?></td>
+                            <td>
+                                <?php 
+                                    // Assuming you store categories in department/faculty
+                                    echo htmlspecialchars($complaint['department_id']); 
+                                ?>
+                            </td>
+                            <td>
+                                <?php 
+                                    $status = $complaint['status'];
+                                    $badge_class = match($status) {
+                                        'Pending' => 'bg-warning text-dark',
+                                        'Resolved' => 'bg-success',
+                                        'Rejected' => 'bg-danger',
+                                        default => 'bg-secondary'
+                                    };
+                                ?>
+                                <span class="badge <?= $badge_class ?>"><?= $status ?></span>
+                            </td>
+                            <td><?= date('Y-m-d', strtotime($complaint['created_at'])) ?></td>
+                            <td>
+                                <a href="chat.php?complaint_id=<?= $complaint['complaint_id'] ?>" class="btn btn-outline-primary btn-sm">
+                                    <i class="bi bi-chat-dots me-1"></i> Chat
+                                </a>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                <?php else : ?>
+                    <tr>
+                        <td colspan="6" class="text-center">No complaints found.</td>
+                    </tr>
+                <?php endif; ?>
+              </tbody>
+              <!-- <tbody>
                 <tr>
                   <td>1</td>
                   <td>Library Wi-Fi not working</td>
@@ -52,7 +99,7 @@
                   <td>2025-10-10</td>
                   <td><a href="chat.php" class="btn btn-outline-danger btn-sm"><i class="bi bi-chat-left-text me-1"></i> Follow-up</a></td>
                 </tr>
-              </tbody>
+              </tbody> -->
             </table>
           </div>
         </div>
