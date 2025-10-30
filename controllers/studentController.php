@@ -15,11 +15,12 @@ class StudentController {
         $user = $this->studentModel->login($email, $password);
         if ($user) {
             session_start();
-            $_SESSION['student_id'] = $user['id'];
+            $_SESSION['student_id'] = $user['student_id'];
             $_SESSION['student_name'] = $user['first_name'] . ' ' . $user['last_name'];
             
-            header('Location: ' . BASE_URL . '/views/student/dashboard.php');
+            header('Location: ' . BASE_URL . 'views/student/dashboard.php');
             exit;
+            // return $user;
         }
         return false;
     }

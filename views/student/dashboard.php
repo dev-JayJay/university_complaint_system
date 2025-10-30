@@ -1,5 +1,6 @@
 <?php include_once('../../includes/header.php'); ?>
 
+<?php ?>
 <div class="wrapper">
   <?php include_once('../../includes/sidebar_student.php'); ?>
 
