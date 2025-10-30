@@ -1,6 +1,28 @@
 <?php include_once('../../includes/header.php'); ?>
 <?php include_once('../../includes/navbar.php'); ?>
 
+<?php 
+include_once(__DIR__ . '/../../config/db.php');
+include_once('../../controllers/staffController.php'); 
+
+$controller = new StaffController($conn);
+$error = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $first_name = $_POST['first_name'] ?? '';
+    $last_name = $_POST['last_name'] ?? '';
+    $email = $_POST['email'] ?? '';
+    $password = $_POST['password'] ?? '';
+
+    if ($controller->register($first_name, $last_name, $email, $password)) {
+        $success = "Registration successfull";
+      } else {
+      $error = "Registration failed please try again";
+    }
+}
+
+?>
+
 <div class="container py-5">
   <div class="row justify-content-center">
     <div class="col-md-8 col-lg-6">
@@ -9,15 +31,25 @@
           <h3 class="text-center mb-4 text-primary fw-bold">Staff Registration</h3>
 
           <!-- Register Form -->
-          <form action="/routes/staff_routes.php?action=register" method="POST">
+          <form action="" method="POST">
 
             <div class="mb-3">
-              <label class="form-label">Full Name</label>
+              <label class="form-label">First Name</label>
               <input 
                 type="text" 
                 class="form-control" 
-                name="name" 
-                placeholder="Enter your full name" 
+                name="first_name" 
+                placeholder="Enter your first name" 
+                required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Last Name</label>
+              <input 
+                type="text"
+                class="form-control" 
+                name="last_name" 
+                placeholder="Enter your last name" 
                 required>
             </div>
 
@@ -41,7 +73,7 @@
                 required>
             </div>
 
-            <div class="mb-3">
+            <!-- <div class="mb-3">
               <label class="form-label">Department</label>
               <input 
                 type="text" 
@@ -49,9 +81,9 @@
                 name="department" 
                 placeholder="e.g. Computer Science" 
                 required>
-            </div>
+            </div> -->
 
-            <div class="mb-3">
+            <!-- <div class="mb-3">
               <label class="form-label">Role</label>
               <select class="form-select" name="role" required>
                 <option value="">Select your role</option>
@@ -59,7 +91,7 @@
                 <option value="Head of Department">Head of Department</option>
                 <option value="Administrator">Administrator</option>
               </select>
-            </div>
+            </div> -->
 
             <button type="submit" class="btn btn-primary w-100">Register</button>
 
