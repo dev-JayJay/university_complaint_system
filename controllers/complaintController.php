@@ -24,8 +24,24 @@ class ComplaintController {
         return $this->complaintModel->getAllComplaintsByStudent($student_id);
     }
 
+    public function getAllStaffComplaints($staff_id) {
+        return $this->complaintModel->getAllStaffComplaints($staff_id);
+    }
+
     public function getAllComplaint() {
         return $complaint = $this->complaintModel->getAllComplaint();
+    }
+
+    public function updateComplaint($complaint_id, $subject, $description) {
+        if (!$complaint_id) return;
+        if (!$subject || !$description) return null;
+        $complaint = $this->complaintModel->updateComplaint($complaint_id, $subject, $description);
+        return $complaint ?: null;
+    }
+
+    public function updateComplaintStatus($complaint_id, $status) {
+        if (!$complaint_id || !$status) return null;
+        return $this->complaintModel->updateComplaintStatus($complaint_id, $status);
     }
 
 }

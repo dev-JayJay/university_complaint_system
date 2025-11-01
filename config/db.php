@@ -1,6 +1,5 @@
-<!-- write db connection script here -->
-
 <?php
+
 $host = "localhost";
 $dbname = "university_complaints";
 $username = "root";

@@ -11,7 +11,7 @@ class Student {
     public function findByEmail($email) {
         $stmt = $this->conn->prepare("SELECT * FROM {$this->table_name} WHERE email = ?");
         $stmt->execute([$email]);
-        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+        $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
        return $result ? true : false;
     }

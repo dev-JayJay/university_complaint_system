@@ -1,4 +1,15 @@
-<?php include_once('../../includes/header.php'); ?>
+<?php
+session_start();
+$student_id = $_SESSION['student_id'];
+include_once('../../includes/header.php');
+include_once(__DIR__ . '/../../config/db.php');
+include_once('../../controllers/notificationController.php');
+
+
+$controller = new NotificationController($conn);
+$notifications = $controller->readNotifications($student_id);
+
+?>
 
 <div class="wrapper">
   <?php include_once('../../includes/sidebar_student.php'); ?>
@@ -15,37 +26,22 @@
           <h5 class="card-title mb-4 text-info">Recent Notifications</h5>
 
           <div class="list-group">
-            <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-start">
-              <div class="ms-2 me-auto">
-                <div class="fw-bold">Complaint Resolved</div>
-                Your complaint on "Course Registration Error" has been successfully resolved.
-              </div>
-              <span class="badge bg-success rounded-pill">New</span>
-            </a>
-
-            <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-start">
-              <div class="ms-2 me-auto">
-                <div class="fw-bold">Response Received</div>
-                Staff replied to your complaint about "Hostel Maintenance Issue".
-              </div>
-              <small class="text-muted">2 hours ago</small>
-            </a>
-
-            <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-start">
-              <div class="ms-2 me-auto">
-                <div class="fw-bold">New Announcement</div>
-                "Student Portal Maintenance" will take place on October 31.
-              </div>
-              <small class="text-muted">Yesterday</small>
-            </a>
-
-            <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-start">
-              <div class="ms-2 me-auto">
-                <div class="fw-bold">Complaint Status Updated</div>
-                Your "Fee Refund Request" has been marked as Success ✅
-              </div>
-              <small class="text-muted">3 days ago</small>
-            </a>
+            <?php if(!empty($notifications)) : ?>
+              <?php foreach($notifications as $index => $notification) :?>
+                <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-start">
+                  <div class="ms-2 me-auto">
+                    <div class="fw-bold"><?= htmlspecialchars($notification['title']); ?></div>
+                    <?= htmlspecialchars($notification['notification']); ?>
+                  </div>
+                  <div class="d-flex flex-column">
+                    <span class="badge bg-success rounded-pill"><?= $notification['is_read'] ? "Mark as read" : "Read"; ?></span>
+                    <span class="text-muted"><?= htmlspecialchars($notification['created_at'])?></span>
+                  </div>
+                </a>
+              <?php endforeach; ?>
+            <?php else :?>
+              <h5 class="text-center">You currently have no Notification.</h5>
+            <?php endif;?>
           </div>
         </div>
       </div>

@@ -5,10 +5,13 @@ include_once('../../includes/header.php');
 
 <?php
 include_once(__DIR__ . '/../../config/db.php');
+include_once(__DIR__ . '/../../config/constants.php');
 include_once('../../controllers/complaintController.php'); 
+include_once('../../controllers/notificationController.php'); 
 
 $student_id = $_SESSION['student_id'];
 $controller = new ComplaintController($conn);
+$notificationController = new NotificationController($conn);
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -19,7 +22,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $description = $_POST['description'] ?? '';
     $status = 'Pending';
 
-    if (!$controller->createComplaint($student_id, $staff_id, $department_id, $faculty_id, $subject, $description, $status)) {
+    // notification payload
+    $title = $complaint_notification_title;
+    $notification = 'You have a new complain from ' . $_SESSION['student_name'] . ' "' . $subject . '"';
+    $notificationRepsonse = $notificationController->createNotification("staff", $staff_id, $title, $notification);
+
+    if (!$controller->createComplaint($student_id, $staff_id, $department_id, $faculty_id, $subject, $description, $status) || !$notificationRepsonse) {
       $error = "An error occurd trying to create a complain please try again";
     }
 }

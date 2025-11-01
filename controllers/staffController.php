@@ -17,7 +17,6 @@ class StaffController {
             session_start();
             $_SESSION['staff_id'] = $user['staff_id'];
             $_SESSION['staff_name'] = $user['first_name'] . ' ' . $user['last_name'];
-            print_r($user);
             
             header('Location: ' . BASE_URL . 'views/staff/dashboard.php');
             exit;
